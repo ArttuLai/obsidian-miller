@@ -172,7 +172,7 @@ body.theme-light {
   --color-accent-2: var(--ac3);
   --text-accent: var(--ac1);
   --text-accent-hover: var(--ac2);
-  --radius-s: 4px;
+  /* --radius-s: 4px; */
   --table-border-width: 1px;
   --table-border: none;
   --indentation-guide-width: 1.5px;
@@ -182,10 +182,6 @@ body.theme-light {
   /* --table-edge-cell-padding-last: 10px; */
   /* --table-cell-padding: 10px 10px; */
   --tab-font-size: 0.82em;
-  --code-size: 0.88em;
-  --code-radius: var(--radius-s);
-  --code-border-width: 1px;
-  --code-border-color: var(--bg6);
   --line-height-normal: 1.5;
   --line-height-tight: 1.3;
   --table-line-height: 1.35;
@@ -275,8 +271,17 @@ body.theme-light {
   --task-done-border: var(--tx4);
   --task-done-color: var(--tx3);
   --task-done-check-color: var(--tx3);
+  --code-size: 0.88em;
+  --code-inline-size: var(--code-size);
+  --code-radius: var(--radius-m);
+  --code-inline-radius: var(--radius-s);
+  --code-border-width: 1px;
+  --code-inline-border-width: 0;
+  --code-border-color: var(--bg6);
+  --code-inline-border-color: var(--bg7);
   --code-operator: var(--code-punctuation);
   --code-background: var(--bg3);
+  --code-inline-background: var(--bg4);
   --code-function: var(--color-orange);
   --code-important: var(--code-keyword);
   --code-keyword: var(--color-red);
@@ -284,6 +289,12 @@ body.theme-light {
   --code-string: var(--color-yellow);
   --code-tag: var(--code-normal);
   --code-value: var(--color-cyan);
+  --code-inline-padding-x: 0.21em;
+  --code-inline-padding-y: 0.0525em;
+  --toggle-background-enabled: hsl(
+    var(--accent-h) calc(var(--accent-s) - 1.5%)
+      calc(var(--accent-l) + 2.5%)
+  );
   /* Plugin: Notebook Navigator */
   --nn-theme-quick-actions-bg: var(--background-secondary-alt);
   --nn-theme-quick-actions-border: var(--tab-divider-color);
@@ -330,13 +341,6 @@ body.theme-light {
   padding: 0.065em 0.13em;
   /* border-radius: var(--code-radius); */
   border-width: 0;
-}
-
-/* Inline code */
-.cm-s-obsidian .cm-inline-code:not(.cm-formatting) {
-  padding: 0.075em, 0.225em;
-  border-radius: var(--code-radius);
-  border-width: var(--code-border-width);
 }
 
 /* Sidedock, not in 1.14 */
@@ -997,11 +1001,11 @@ body:is-tablet {
   )
   table {
   /* --table-border-color: var(--bear-table-border); */
-  --table-border-width: 0px;
-  --table-header-border-width: 0px;
-  --table-column-first-border-width: 0px;
-  --table-column-last-border-width: 0px;
-  --table-row-last-border-width: 0px;
+  --table-border-width: 0;
+  --table-header-border-width: 0;
+  --table-column-first-border-width: 0;
+  --table-column-last-border-width: 0;
+  --table-row-last-border-width: 0;
   --table-line-height: var(--line-height-normal);
   --table-stripe: var(--background-primary-alt);
   --table-header-background: var(--table-stripe);
@@ -1016,7 +1020,7 @@ body:is-tablet {
   border: 1px solid var(--table-border);
   border-collapse: separate;
   border-spacing: 0;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
 :is(
@@ -1062,6 +1066,7 @@ body:is-tablet {
   padding: 0.4em 0.8em;
 }
 
+/* border radius here must be `border-width` px less than the table border radius */
 :is(
     .markdown-source-view.mod-cm6 .cm-table-widget,
     .markdown-preview-view.markdown-rendered
@@ -1070,7 +1075,7 @@ body:is-tablet {
   thead
   tr:first-child
   th:first-child {
-  border-start-start-radius: 3px;
+  border-start-start-radius: 7px;
 }
 
 :is(
@@ -1081,7 +1086,7 @@ body:is-tablet {
   thead
   tr:first-child
   th:last-child {
-  border-start-end-radius: 3px;
+  border-start-end-radius: 7px;
 }
 
 :is(
@@ -1092,7 +1097,7 @@ body:is-tablet {
   tbody
   tr:last-child
   td:first-child {
-  border-end-start-radius: 3px;
+  border-end-start-radius: 7px;
 }
 
 :is(
@@ -1103,7 +1108,7 @@ body:is-tablet {
   tbody
   tr:last-child
   td:last-child {
-  border-end-end-radius: 3px;
+  border-end-end-radius: 7px;
 }
 
 /* Plugin: Notebook Navigator */
