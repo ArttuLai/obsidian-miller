@@ -5,11 +5,11 @@
   --bg1-2: #1c1d1e;
   --bg2: #1d1e1f;
   --bg3: #222324;
-  --bg4: #262728;
+  --bg4: #272829;
   --bg5: #2a2b2c;
-  --bg6: #2e2f30;
-  --bg7: #343536;
-  --bg8: #37383a;
+  --bg6: #2e3032;
+  --bg7: #343639;
+  --bg8: #37393c;
   --tx1: #cbcccf;
   --tx2: #97989b;
   --tx3: #747679;
@@ -161,7 +161,12 @@ body.is-mobile {
   }
 }
 
-body {
+body.theme-dark,
+body.theme-light {
+  --background-primary: var(--bg1);
+  --background-secondary: var(--bg2);
+  --background-primary-alt: var(--bg3);
+  --background-secondary-alt: var(--bg4);
   --color-accent: var(--ac1);
   --color-accent-1: var(--ac2);
   --color-accent-2: var(--ac3);
@@ -212,10 +217,6 @@ body {
   --h4-style: normal;
   --h5-style: normal;
   --h6-style: normal;
-  --background-primary: var(--bg1);
-  --background-secondary: var(--bg2);
-  --background-primary-alt: var(--bg3);
-  --background-secondary-alt: var(--bg4);
   --titlebar-background-focused: var(--background-primary);
   --titlebar-background: var(--titlebar-background-focused);
   --titlebar-text-color-focused: var(--tx1);
@@ -289,9 +290,10 @@ body {
   --nn-theme-quick-actions-separator-color: var(--tab-divider-color);
   --nn-theme-nav-bg: var(--background-secondary);
   --nn-theme-list-bg: var(--background-secondary);
-  --nn-theme-divider-border-color: transparent;
+  --nn-file-tag-row-height: 16px;
+  /* --nn-theme-divider-border-color: transparent; */
   --nn-scroller-padding: 10px;
-  --header-height: 52px;
+  --header-height: 50px;
   --tab-max-width: var(--tab-width);
   /* --tab-radius: var(--radius-s) !important; */
   /* --tab-radius-active: var(--tab-radius) var(--tab-radius) 0 0; */
@@ -470,8 +472,15 @@ body:not(.is-mobile) .workspace-tab-header-container {
   height: var(--header-height);
   transition: none;
   background-color: transparent;
-  border: none;
   padding-left: 7px;
+}
+
+/* Add border to left sidebar, remove it from editor and right sidebar */
+.workspace .mod-sidedock .workspace-tab-header-container {
+  border-bottom: var(--divider-width) solid var(--divider-color);
+}
+.workspace-tabs.mod-top-right-space .workspace-tab-header-container {
+  border-bottom: none;
 }
 
 .workspace-tab-header-inner-icon {
@@ -525,10 +534,10 @@ body:not(.is-mobile) .workspace .mod-root {
 }
 
 .workspace-tab-header-container {
-  /* border-bottom: var(--divider-width) solid var(--divider-color) !important; */
+  /* border-bottom: var(--divider-width) solid var(--divider-color); */
   padding-left: 7px;
   background-color: transparent;
-  border-bottom: none;
+  /* border-bottom: none; */
 }
 
 body:not(.is-mobile) {
@@ -1097,6 +1106,11 @@ body:is-tablet {
   border-end-end-radius: 3px;
 }
 
+/* Plugin: Notebook Navigator */
+.nn-file-tag {
+  font-size: 11px;
+}
+
 /* Plugin: Latex suite */
 /* Highlight brackets */
 .theme-light .latex-suite-highlighted-bracket,
@@ -1158,3 +1172,33 @@ body:is-tablet {
 .style-settings-heading {
   border-bottom: none;
 }
+
+/* Plugin: Lynx */
+/* .lynx-list { */
+/*   background: var(--background-secondary); */
+/* } */
+/* .lynx-list-header { */
+/*   border-bottom: none; */
+/* } */
+/* Indentation of folder sidebar items */
+/* .lynx-nav { */
+/*   --lynx-nav-slot: 2px; */
+/* } */
+/* .is-mobile .lynx-nav { */
+/*   --lynx-nav-slot: 2px; */
+/* } */
+/* .lynx-nav-item { */
+/*   font-size: calc(var(--font-ui-small)); */
+/*   height: 24px; */
+/* } */
+/* .is-mobile .lynx-nav-item { */
+/*   height: 36px; */
+/* } */
+/* .lynx-nav-icon { */
+/*   width: 12px; */
+/*   height: 12px; */
+/* } */
+/* .lynx-nav-icon svg { */
+/*   width: var(--font-ui-small); */
+/*   height: var(--font-ui-small); */
+/* } */
