@@ -11,7 +11,8 @@
   --bg7: #343639;
   --bg8: #37393c;
   --tx1: #cbcccf;
-  --tx2: #97989b;
+  /* --tx2: #97989b; */
+  --tx2: #a2a3a5;
   --tx3: #747679;
   --tx4: #585a5c;
   --ac1: hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) + 12%));
@@ -331,10 +332,18 @@ body.theme-light {
   border-width: 0;
 }
 
-.workspace-tab-header-container {
-  padding-left: 7px;
-  background-color: transparent;
+/* Raise the code block language ID so it doesn't overlap with long lines */
+.markdown-source-view.mod-cm6 .code-block-flair {
+  top: var(--size-4-1);
+  inset-inline-end: var(--size-4-1);
+  padding: var(--size-4-1) var(--size-4-1);
+  color: var(--text-faint);
 }
+
+/* .workspace-tab-header-container { */
+/*   padding-left: 7px; */
+/*   background-color: transparent; */
+/* } */
 
 /* Keep the editor titlebar aligned with the note background when the right dock opens */
 .mod-root .workspace-tab-header-container {
@@ -374,7 +383,7 @@ body:not(.is-mobile) .workspace-tab-header-container {
 /* Left sidebar icon padding and bg */
 .mod-primary-split .workspace-tab-header-container .workspace-tab-header,
 .mod-secondary-split .workspace-tab-header-container .workspace-tab-header {
-  margin: 5px 0;
+  margin: var(--size-4-1) 0;
 }
 
 /* Code */
@@ -429,9 +438,9 @@ body.is-tablet {
   --header-height: 52px !important;
 }
 
-.workspace-tab-header-inner-icon {
-  color: inherit !important;
-}
+/* .workspace-tab-header-inner-icon { */
+/*   color: inherit !important; */
+/* } */
 
 .sidebar-toggle-button {
   height: var(--header-height);
@@ -457,7 +466,7 @@ body.is-tablet {
 /* Editor panel */
 body:not(.is-mobile) .workspace .mod-root {
   .workspace-tab-header-container-inner {
-    padding: 10px 3px 0;
+    padding: 10px 4px 0;
     margin: 0 -4px 0 0;
     gap: 8px;
   }
